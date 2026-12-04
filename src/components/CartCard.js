@@ -1,5 +1,6 @@
 import "./CartCard.css";
 
+
 export const CartCard = ({product}) => {
   const {name, price, image} = product;
 

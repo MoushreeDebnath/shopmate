@@ -1,15 +1,20 @@
+import { useCartContext } from "../context/CartContext";
 import "./ProductCard.css";
 
 export const ProductCard = ({product}) => {
   const {name, price, image} = product;
-
+  const {addToCart, cartList} = useCartContext();
+  const handleClick = ()=>{
+    addToCart(product)
+    console.log(cartList)
+  }
   return (
     <div className="productCard">
       <img src={image} alt={name} />
       <p className="name">{name}</p>
       <div className="action">
         <p>${price}</p>
-        <button>Add To Cart</button>
+        <button onClick={handleClick}>Add To Cart</button>
       </div>
     </div>
   )

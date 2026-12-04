@@ -1,5 +1,8 @@
 import { useTitle } from "../hooks/useTitle";
 import { ProductCard } from "../components";
+import Counter from "./Counter";
+import { useEffect, useState } from "react";
+import { useDebounce } from "../hooks/useDebounc";
 
 export const Home = () => {
   useTitle("Home");
@@ -13,9 +16,11 @@ export const Home = () => {
     {"id": 6, "name": "ZEBRONICS Zeb-Thunder Wired", "price": 29, "image": "/assets/images/1006.png"}
   ]
 
+
   return (
     <main>
       <section className="products">
+        <Counter/>
         { products.map((product) => (
           <ProductCard key={product.id} product={product} />
         )) }        
