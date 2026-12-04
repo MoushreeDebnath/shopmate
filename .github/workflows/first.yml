@@ -1,6 +1,6 @@
 name: "first workflow"
 
-on: pust
+on: push
 
 jobs:
   first-job:
